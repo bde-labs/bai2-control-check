@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+python3 -B -m unittest discover -s tests -t . -v
+for sample in samples/*.bai2; do
+    status=0
+    python3 -B -m bai2_control_check "$sample" >/dev/null || status=$?
+    case "$sample" in
+        samples/clean-*|samples/profile-890.bai2) test "$status" -eq 0 ;;
+        *) test "$status" -eq 1 ;;
+    esac
+done
+python3 -B - <<'PY'
+from pathlib import Path
+root = Path('.')
+for path in root.rglob('*'):
+    if '.git' in path.parts:
+        continue
+    assert not path.is_symlink(), path
+    assert path.name != '__pycache__', path
+    if path.is_file():
+        data = path.read_bytes()
+        assert b'\0' not in data, path
+        data.decode('utf-8')
+PY

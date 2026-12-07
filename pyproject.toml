@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bai2-control-check"
+version = "0.1.0"
+description = "Check trailer totals, record counts, signs, and type codes in one saved BAI2 file."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+keywords = ["bai2", "bank", "cash-management", "control-total", "netsuite", "trailer"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/bai2-control-check"
+Repository = "https://github.com/bde-labs/bai2-control-check"
+Issues = "https://github.com/bde-labs/bai2-control-check/issues"
+
+[project.scripts]
+bai2-control-check = "bai2_control_check.cli:main"
+
+[tool.setuptools]
+packages = ["bai2_control_check"]
